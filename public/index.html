@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>J.A.R.V.I.S.</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='40' fill='none' stroke='%2338e1ff' stroke-width='8'/><circle cx='50' cy='50' r='16' fill='%2338e1ff'/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/jarvis.css" />
+</head>
+<body>
+  <!-- ambient layers -->
+  <canvas id="particles"></canvas>
+  <div class="grid-overlay"></div>
+  <div class="scanline"></div>
+
+  <!-- lock screen (only when ACCESS_PASSWORD is set) -->
+  <div id="lockscreen" class="overlay hidden">
+    <div class="lock-panel">
+      <div class="lock-reactor"><canvas id="lockReactor" width="180" height="180"></canvas></div>
+      <h1 class="lock-title">J.A.R.V.I.S.</h1>
+      <p class="lock-sub">IDENTITY VERIFICATION REQUIRED</p>
+      <form id="lockForm">
+        <input id="lockPassword" type="password" placeholder="ACCESS CODE" autocomplete="current-password" />
+        <button type="submit" class="btn btn-primary">AUTHENTICATE</button>
+      </form>
+      <p id="lockError" class="lock-error"></p>
+    </div>
+  </div>
+
+  <!-- onboarding -->
+  <div id="onboarding" class="overlay hidden">
+    <div class="onboard-panel">
+      <div class="onboard-head">
+        <span class="onboard-step-label" id="obStepLabel">INITIALIZATION 1 / 5</span>
+        <h2 id="obTitle">SYSTEM BOOT</h2>
+      </div>
+      <div id="obBody" class="onboard-body"></div>
+      <div class="onboard-foot">
+        <button id="obBack" class="btn btn-ghost">BACK</button>
+        <div class="onboard-dots" id="obDots"></div>
+        <button id="obNext" class="btn btn-primary">CONTINUE</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- app shell -->
+  <div id="app" class="app hidden">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-core"></span>
+        <span class="brand-name">J.A.R.V.I.S.</span>
+        <span class="brand-tag">LIFE OS v1.0</span>
+      </div>
+      <div class="clock">
+        <span id="clockTime">00:00:00</span>
+        <span id="clockDate">—</span>
+      </div>
+      <div class="top-status">
+        <span class="chip" id="chipBrain"><i class="dot"></i> CORE</span>
+        <button class="chip chip-btn" id="chipVoice" title="Toggle spoken replies"><i class="dot"></i> VOICE</button>
+      </div>
+    </header>
+
+    <nav class="rail" id="rail">
+      <button class="rail-btn active" data-view="overview" title="Overview"><span class="rail-ico">◉</span><span class="rail-label">OVERVIEW</span></button>
+      <button class="rail-btn" data-view="goals" title="Goals"><span class="rail-ico">◎</span><span class="rail-label">GOALS</span></button>
+      <button class="rail-btn" data-view="ops" title="Daily Ops"><span class="rail-ico">▤</span><span class="rail-label">DAILY OPS</span></button>
+      <button class="rail-btn" data-view="finance" title="Finances"><span class="rail-ico">◈</span><span class="rail-label">FINANCE</span></button>
+      <button class="rail-btn" data-view="business" title="Business"><span class="rail-ico">▲</span><span class="rail-label">BUSINESS</span></button>
+      <button class="rail-btn" data-view="fitness" title="Fitness"><span class="rail-ico">⬡</span><span class="rail-label">FITNESS</span></button>
+      <button class="rail-btn" data-view="people" title="Relationships"><span class="rail-ico">◇</span><span class="rail-label">PEOPLE</span></button>
+      <button class="rail-btn" data-view="chat" title="Talk to JARVIS"><span class="rail-ico">⌬</span><span class="rail-label">JARVIS</span></button>
+      <div class="rail-spacer"></div>
+      <button class="rail-btn" data-view="settings" title="Settings"><span class="rail-ico">⚙</span><span class="rail-label">CONFIG</span></button>
+    </nav>
+
+    <main id="view" class="view"></main>
+  </div>
+
+  <!-- generic modal -->
+  <div id="modal" class="overlay hidden">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h3 id="modalTitle">—</h3>
+        <button id="modalClose" class="modal-x">✕</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="/js/hud.js"></script>
+  <script src="/js/voice.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
